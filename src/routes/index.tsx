@@ -36,7 +36,6 @@ import fotoLarissa from "@/assets/foto-larissa.webp";
 import fotoBeatriz from "@/assets/foto_beatriz.webp.asset.json";
 import fotoGeorge from "@/assets/foto_george.webp.asset.json";
 import fotoHudson from "@/assets/foto-hudson.webp";
-import fotoRodrigo from "@/assets/foto_rodrigo.webp.asset.json";
 import fotoIgor from "@/assets/foto_igor.webp.asset.json";
 import whatsappIcon from "@/assets/whatsapp.webp";
 import { FlagUSA, FlagIreland } from "@/components/ui/flag-icon";
@@ -693,12 +692,6 @@ const COACHES = [
     name: "Robson Botelho",
     credential: "Treinador · Maratonista",
     bio: "Especializado em treinamento de alta performances.",
-  },
-  {
-    photo: fotoRodrigo.url,
-    name: "Rodrigo Brito",
-    credential: "Treinador · Maratonista",
-    bio: "Treinador de corrida, responsável técnico pela Buzzini São Paulo.",
   },
   {
     photo: fotoNara,
