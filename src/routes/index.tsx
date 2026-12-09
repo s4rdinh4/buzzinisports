@@ -1162,7 +1162,7 @@ const PLANS: Record<Location, Plan[]> = {
         "Acesso ao App Runy",
         "Estrutura Buzzini no dia da Prova",
       ],
-      featuredBenefits: ["Kit Exclusivo Buzzini", "Desconto especial anual"],
+      featuredBenefits: ["2 Uniformes Buzzini", "Desconto especial anual"],
       isFeatured: true,
     },
     {
@@ -1174,7 +1174,7 @@ const PLANS: Record<Location, Plan[]> = {
         "Acesso ao App Runy",
         "Estrutura Buzzini no dia da Prova",
       ],
-      featuredBenefits: ["Camiseta Buzzini", "Melhor suporte com o treinador"],
+      featuredBenefits: ["2 Uniformes Buzzini", "Indicado para Meia Maratona ou Maratona"],
       isFeatured: false,
     },
     {
@@ -1212,7 +1212,7 @@ const PLANS: Record<Location, Plan[]> = {
         "Acesso ao App Runy",
         "Estrutura Buzzini no dia da Prova",
       ],
-      featuredBenefits: ["Kit Exclusivo Buzzini", "Desconto especial anual"],
+      featuredBenefits: ["2 Uniformes Buzzini", "Desconto especial anual"],
       isFeatured: true,
     },
     {
@@ -1224,7 +1224,7 @@ const PLANS: Record<Location, Plan[]> = {
         "Acesso ao App Runy",
         "Estrutura Buzzini no dia da Prova",
       ],
-      featuredBenefits: ["Camiseta Buzzini", "Melhor suporte com o treinador"],
+      featuredBenefits: ["2 Uniformes Buzzini", "Indicado para Meia Maratona ou Maratona"],
       isFeatured: false,
     },
     {
