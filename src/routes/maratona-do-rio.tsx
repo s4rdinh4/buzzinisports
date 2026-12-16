@@ -23,15 +23,17 @@ function buildWhatsAppLink(message: string) {
 }
 
 const defaultWhatsappLink = buildWhatsAppLink(
-  "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports por R$ 114,90/mês (Janeiro até Maio). Pode me orientar sobre os planos e a contratação?",
+  "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports (planos a partir de R$ 114,90/mês, de Janeiro até Maio). Pode me orientar sobre a contratação?",
 );
 
 interface RioPlan {
   id: string;
   tag: string;
   title: string;
+  price: string;
   period: string;
   requirement: string | null;
+  highlights: string[];
   description: string;
   whatsappMessage: string;
   featured?: boolean;
@@ -42,31 +44,41 @@ const rioPlans: RioPlan[] = [
     id: "maratona",
     tag: "42 km",
     title: "Plano Maratona",
+    price: "R$ 249,90",
     period: "Início em Janeiro até Maio",
     requirement: "Já correr por pelo menos 3 anos",
+    highlights: [
+      "4-5 treinos por semana",
+      "1 recovery por semana (4 no mês)",
+      "1 camiseta regata Buzzini",
+    ],
     description:
       "Periodização completa para os 42 km no Rio, com controle de volume, treinos longos progressivos e acompanhamento próximo do treinador.",
     whatsappMessage:
-      "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports: Plano Maratona (Janeiro até Maio) por R$ 114,90/mês. Já corro há pelo menos 3 anos e gostaria de iniciar minha preparação.",
+      "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports: Plano Maratona (Janeiro até Maio) por R$ 249,90/mês. Já corro há pelo menos 3 anos e gostaria de iniciar minha preparação.",
   },
   {
     id: "meia-maratona",
     tag: "21 km",
     title: "Plano Meia Maratona",
+    price: "R$ 199,90",
     period: "Início em Janeiro até Maio",
     requirement: "Já correr por pelo menos 2 anos",
+    highlights: ["3-4 treinos por semana", "Plano de fortalecimento para corredores"],
     description:
       "Preparação estruturada para evoluir ritmo e resistência nos 21 km, ajustada à sua rotina semanal e objetivos na prova.",
     whatsappMessage:
-      "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports: Plano Meia Maratona (Janeiro até Maio) por R$ 114,90/mês. Já corro há pelo menos 2 anos e gostaria de iniciar minha preparação.",
+      "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports: Plano Meia Maratona (Janeiro até Maio) por R$ 199,90/mês. Já corro há pelo menos 2 anos e gostaria de iniciar minha preparação.",
     featured: true,
   },
   {
     id: "5k-10k",
     tag: "5 km e 10 km",
     title: "Plano 5K e 10K",
+    price: "R$ 114,90",
     period: "Início em Janeiro até Maio",
     requirement: null,
+    highlights: ["3 treinos por semana"],
     description:
       "Para quem quer viver a energia da Maratona do Rio nos 5 km ou 10 km, ganhando consistência, fôlego e segurança do início ao fim.",
     whatsappMessage:
@@ -78,20 +90,20 @@ export const Route = createFileRoute("/maratona-do-rio")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Maratona do Rio Buzzini Sports | R$ 114,90/mês" },
+      { title: "Maratona do Rio Buzzini Sports | Planos a partir de R$ 114,90/mês" },
       {
         name: "description",
         content:
-          "Campanha Maratona do Rio Buzzini Sports por R$ 114,90/mês. Planos Maratona, Meia Maratona e 5K e 10K com início em janeiro até maio.",
+          "Campanha Maratona do Rio Buzzini Sports a partir de R$ 114,90/mês. Planos 5K e 10K, Meia Maratona e Maratona com início em janeiro até maio.",
       },
       {
         property: "og:title",
-        content: "Maratona do Rio Buzzini Sports | R$ 114,90/mês",
+        content: "Maratona do Rio Buzzini Sports | Planos a partir de R$ 114,90/mês",
       },
       {
         property: "og:description",
         content:
-          "Prepare-se para a Maratona do Rio com a Buzzini Sports por R$ 114,90/mês. Planos de Janeiro até Maio para 42K, 21K, 10K e 5K.",
+          "Prepare-se para a Maratona do Rio com a Buzzini Sports. Planos de Janeiro até Maio para 5K e 10K (R$ 114,90/mês), Meia Maratona (R$ 199,90/mês) e Maratona (R$ 249,90/mês).",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://buzzinisports.lovable.app/maratona-do-rio" },
@@ -179,7 +191,7 @@ function MaratonaDoRioPage() {
               <div className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-3 sm:mt-10 sm:gap-x-7">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff8954]">
-                    Mensalidade da campanha
+                    Planos a partir de
                   </p>
                   <p className="mt-1 font-display text-4xl font-semibold leading-none tracking-tight text-white sm:text-5xl">
                     R$ 114,90
@@ -243,7 +255,7 @@ function MaratonaDoRioPage() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-white/65 sm:text-base">
-              Todos os planos têm início em janeiro até maio e valor único de{" "}
+              Todos os planos têm início em janeiro até maio, com opções a partir de{" "}
               <strong className="font-semibold text-white">R$ 114,90/mês</strong>.
             </p>
           </div>
@@ -303,6 +315,18 @@ function MaratonaDoRioPage() {
                       </div>
                     )}
                   </dl>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-white/85">
+                    {plan.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check
+                          className="mt-0.5 size-4 shrink-0 text-[#ff8954]"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="mt-8 border-t border-white/10 pt-6">
@@ -311,7 +335,7 @@ function MaratonaDoRioPage() {
                       Valor mensal
                     </span>
                     <p className="font-display text-2xl font-semibold tracking-tight text-white">
-                      R$ 114,90
+                      {plan.price}
                       <span className="ml-1 text-xs font-normal text-white/60">/mês</span>
                     </p>
                   </div>
@@ -399,7 +423,7 @@ function MaratonaDoRioPage() {
                 Campanha Maratona do Rio
               </p>
               <h2 className="mt-3 max-w-[22ch] font-display text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
-                R$ 114,90 por mês com preparação de janeiro até maio.
+                Planos a partir de R$ 114,90/mês de janeiro até maio.
               </h2>
               <p className="mt-3 text-sm text-white/60">
                 Vagas para Maratona (42K), Meia Maratona (21K) e 5K e 10K.
@@ -499,15 +523,17 @@ function MaratonaDoRioPage() {
 
             <details className="group">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-semibold text-white marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff8954] sm:text-base [&::-webkit-details-marker]:hidden">
-                <span>Qual é o valor mensal da campanha Maratona do Rio?</span>
+                <span>Qual é o valor mensal de cada plano?</span>
                 <ChevronDown
                   className="size-5 shrink-0 text-[#ff8954] transition-transform group-open:rotate-180 motion-reduce:transition-none"
                   aria-hidden="true"
                 />
               </summary>
               <p className="max-w-2xl pb-5 pr-8 text-sm leading-relaxed text-white/65">
-                O valor é R$ 114,90 por mês para qualquer um dos três planos (Maratona, Meia
-                Maratona ou 5K e 10K) no ciclo de janeiro até maio.
+                No ciclo de janeiro até maio, o Plano 5K e 10K custa R$ 114,90/mês (3
+                treinos/semana), o Plano Meia Maratona custa R$ 199,90/mês (3-4 treinos/semana +
+                plano de fortalecimento) e o Plano Maratona custa R$ 249,90/mês (4-5 treinos/semana
+                + 1 recovery por semana/4 no mês + 1 camiseta regata Buzzini).
               </p>
             </details>
 
@@ -564,7 +590,7 @@ function MaratonaDoRioPage() {
 
       <footer className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-8 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <span>Buzzini Sports · Assessoria de corrida</span>
-        <span>Campanha Maratona do Rio · R$ 114,90/mês · Janeiro até Maio.</span>
+        <span>Campanha Maratona do Rio · Planos a partir de R$ 114,90/mês · Janeiro até Maio.</span>
       </footer>
     </div>
   );
