@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  AlertCircle,
   ArrowDown,
   ArrowUpRight,
   Calendar,
@@ -179,13 +180,13 @@ function MaratonaDoRioPage() {
                 <br />
                 do Rio<span className="text-[#f36b2b]">.</span>
               </h1>
-              <p className="mt-6 max-w-xl font-display text-xl font-medium leading-snug text-white/85 sm:mt-8 sm:text-2xl">
-                Cinco meses de treino inteligente para você cruzar o Aterro do Flamengo no seu
-                melhor ritmo.
+              <p className="mt-6 max-w-xl font-display text-xl font-medium leading-snug text-white/90 sm:mt-8 sm:text-2xl">
+                Você se inscreveu para a Maratona do Rio, e agora? Venha treinar com a Buzzini.
               </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65 sm:text-base">
-                Planilha personalizada no app Runy, contato direto com treinador e periodização
-                específica para 5K, 10K, 21K ou 42K.
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
+                Cinco meses de treino inteligente para você cruzar o Aterro do Flamengo no seu
+                melhor ritmo — com planilha personalizada no app Runy e contato direto com
+                treinador.
               </p>
 
               <div className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-3 sm:mt-10 sm:gap-x-7">
@@ -258,6 +259,21 @@ function MaratonaDoRioPage() {
               Escolha a distância ideal para o seu momento. Todos os planos começam em janeiro e
               seguem até maio, a partir de{" "}
               <strong className="font-semibold text-white">R$ 114,90/mês</strong>.
+            </p>
+          </div>
+
+          <div
+            role="note"
+            className="mt-8 flex items-start gap-3 rounded-xl border border-[#f36b2b]/40 bg-[#f36b2b]/10 px-4 py-3.5 text-sm text-white/90 sm:items-center sm:px-5"
+          >
+            <AlertCircle
+              className="mt-0.5 size-4 shrink-0 text-[#ff8954] sm:mt-0"
+              aria-hidden="true"
+            />
+            <p className="leading-relaxed">
+              <strong className="font-semibold text-white">Importante:</strong> não possuímos nem
+              garantimos inscrições para a prova. Os planos contemplam exclusivamente a preparação
+              para você correr na Maratona do Rio.
             </p>
           </div>
 
@@ -468,6 +484,21 @@ function MaratonaDoRioPage() {
           <div className="divide-y divide-white/15 border-y border-white/15">
             <details className="group">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-semibold text-white marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff8954] sm:text-base [&::-webkit-details-marker]:hidden">
+                <span>A inscrição para a Maratona do Rio está incluída?</span>
+                <ChevronDown
+                  className="size-5 shrink-0 text-[#ff8954] transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="max-w-2xl pb-5 pr-8 text-sm leading-relaxed text-white/65">
+                Não. A Buzzini Sports não possui nem garante inscrições para a prova. Os planos
+                oferecem exclusivamente a preparação física e o acompanhamento de treino para você
+                correr a distância escolhida.
+              </p>
+            </details>
+
+            <details className="group">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-semibold text-white marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff8954] sm:text-base [&::-webkit-details-marker]:hidden">
                 <span>Qual é o período dos treinos?</span>
                 <ChevronDown
                   className="size-5 shrink-0 text-[#ff8954] transition-transform group-open:rotate-180 motion-reduce:transition-none"
@@ -592,7 +623,10 @@ function MaratonaDoRioPage() {
 
       <footer className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-8 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <span>Buzzini Sports · Assessoria de corrida</span>
-        <span>Campanha Maratona do Rio · Planos a partir de R$ 114,90/mês · Janeiro até Maio.</span>
+        <span>
+          Campanha Maratona do Rio · Planos a partir de R$ 114,90/mês · Preparação esportiva (não
+          inclui inscrição na prova).
+        </span>
       </footer>
     </div>
   );
