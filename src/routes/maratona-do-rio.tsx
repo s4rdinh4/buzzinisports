@@ -53,7 +53,7 @@ const rioPlans: RioPlan[] = [
       "1 camiseta regata Buzzini",
     ],
     description:
-      "Periodização completa para os 42 km no Rio, com controle de volume, treinos longos progressivos e acompanhamento próximo do treinador.",
+      "Para quem quer encarar os 42 km com segurança, estratégia de ritmo e recuperação em dia — do primeiro longão à chegada no Aterro.",
     whatsappMessage:
       "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports: Plano Maratona (Janeiro até Maio) por R$ 249,90/mês. Já corro há pelo menos 3 anos e gostaria de iniciar minha preparação.",
   },
@@ -66,7 +66,7 @@ const rioPlans: RioPlan[] = [
     requirement: "Já correr por pelo menos 2 anos",
     highlights: ["3-4 treinos por semana", "Plano de fortalecimento para corredores"],
     description:
-      "Preparação estruturada para evoluir ritmo e resistência nos 21 km, ajustada à sua rotina semanal e objetivos na prova.",
+      "Evolua pace e resistência nos 21 km com treinos específicos e fortalecimento muscular pensado para sustentar o ritmo até o fim.",
     whatsappMessage:
       "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports: Plano Meia Maratona (Janeiro até Maio) por R$ 199,90/mês. Já corro há pelo menos 2 anos e gostaria de iniciar minha preparação.",
     featured: true,
@@ -80,7 +80,7 @@ const rioPlans: RioPlan[] = [
     requirement: null,
     highlights: ["3 treinos por semana"],
     description:
-      "Para quem quer viver a energia da Maratona do Rio nos 5 km ou 10 km, ganhando consistência, fôlego e segurança do início ao fim.",
+      "Viva a energia da Maratona do Rio nos 5 km ou 10 km ganhando fôlego, constância e confiança a cada semana de treino.",
     whatsappMessage:
       "Olá! Tenho interesse na campanha Maratona do Rio da Buzzini Sports: Plano 5K e 10K (Janeiro até Maio) por R$ 114,90/mês. Gostaria de iniciar minha preparação.",
   },
@@ -172,7 +172,7 @@ function MaratonaDoRioPage() {
             <div className="w-full max-w-3xl">
               <p className="flex items-center gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[#ff8954] sm:text-xs">
                 <span className="h-px w-8 bg-[#ff8954]" aria-hidden="true" />
-                Campanha especial · Buzzini Sports
+                Rumo à Maratona do Rio · Janeiro a Maio
               </p>
               <h1 className="mt-6 max-w-[12ch] font-display text-[clamp(3.1rem,11vw,7.4rem)] font-semibold leading-[0.88] tracking-[-0.065em] text-white">
                 Maratona
@@ -180,12 +180,12 @@ function MaratonaDoRioPage() {
                 do Rio<span className="text-[#f36b2b]">.</span>
               </h1>
               <p className="mt-6 max-w-xl font-display text-xl font-medium leading-snug text-white/85 sm:mt-8 sm:text-2xl">
-                De janeiro até maio, cada quilômetro pensado para você cruzar a linha de chegada no
-                Rio.
+                Cinco meses de treino inteligente para você cruzar o Aterro do Flamengo no seu
+                melhor ritmo.
               </p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65 sm:text-base">
-                Planilha personalizada, contato com treinador e preparação específica para Maratona,
-                Meia Maratona ou 5K e 10K.
+                Planilha personalizada no app Runy, contato direto com treinador e periodização
+                específica para 5K, 10K, 21K ou 42K.
               </p>
 
               <div className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-3 sm:mt-10 sm:gap-x-7">
@@ -245,17 +245,18 @@ function MaratonaDoRioPage() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#ff8954] sm:text-xs">
-                Escolha sua distância
+                Ciclo Janeiro — Maio
               </p>
               <h2
                 id="planos-title"
                 className="mt-4 max-w-[16ch] font-display text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl"
               >
-                Três planos rumo ao Rio.
+                Qual é o seu desafio no Rio?
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-white/65 sm:text-base">
-              Todos os planos têm início em janeiro até maio, com opções a partir de{" "}
+              Escolha a distância ideal para o seu momento. Todos os planos começam em janeiro e
+              seguem até maio, a partir de{" "}
               <strong className="font-semibold text-white">R$ 114,90/mês</strong>.
             </p>
           </div>
@@ -385,21 +386,22 @@ function MaratonaDoRioPage() {
 
             <div>
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#ff8954] sm:text-xs">
-                Ritmo com propósito
+                Metodologia Buzzini
               </p>
               <h2 className="mt-4 max-w-[15ch] font-display text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">
-                Mais clareza em cada treino.
+                Você não corre o Rio no improviso.
               </h2>
               <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
-                Na Buzzini, seu plano para a Maratona do Rio é adaptado à sua rotina, com contato
-                direto com treinador e acesso ao app Runy.
+                Cada semana de janeiro a maio tem um propósito: volume progressivo, treinos
+                adaptados à sua rotina, contato direto com treinador e suporte da Buzzini no dia da
+                prova.
               </p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4">
                 {[
-                  "Planilha personalizada",
-                  "Contato com treinador",
-                  "Acesso ao app Runy",
+                  "Planilha personalizada no app Runy",
+                  "Contato direto com treinador",
+                  "Ajustes conforme sua rotina",
                   "Estrutura Buzzini no dia da prova",
                 ].map((benefit, index) => (
                   <div
@@ -420,13 +422,13 @@ function MaratonaDoRioPage() {
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-[1fr_auto] lg:px-12">
             <div>
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#ff8954] sm:text-xs">
-                Campanha Maratona do Rio
+                Temporada Maratona do Rio · Jan – Mai
               </p>
               <h2 className="mt-3 max-w-[22ch] font-display text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
-                Planos a partir de R$ 114,90/mês de janeiro até maio.
+                Cinco meses de preparação estruturada a partir de R$ 114,90/mês.
               </h2>
               <p className="mt-3 text-sm text-white/60">
-                Vagas para Maratona (42K), Meia Maratona (21K) e 5K e 10K.
+                Vagas abertas para 5K e 10K, Meia Maratona (21K) e Maratona (42K).
               </p>
             </div>
             <a
