@@ -14,6 +14,7 @@ import { Route as BlackFridayRouteImport } from './routes/black-friday'
 import { Route as DescadastroRouteImport } from './routes/descadastro'
 import { Route as EmpresasRouteImport } from './routes/empresas'
 import { Route as HorariosRouteImport } from './routes/horarios'
+import { Route as MaratonaDoRioRouteImport } from './routes/maratona-do-rio'
 import { Route as MidiaKitRouteImport } from './routes/midia-kit'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminEmailCampaignRouteImport } from './routes/admin.email-campaign'
@@ -45,6 +46,11 @@ const EmpresasRoute = EmpresasRouteImport.update({
 const HorariosRoute = HorariosRouteImport.update({
   id: '/horarios',
   path: '/horarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaratonaDoRioRoute = MaratonaDoRioRouteImport.update({
+  id: '/maratona-do-rio',
+  path: '/maratona-do-rio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MidiaKitRoute = MidiaKitRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/descadastro': typeof DescadastroRoute
   '/empresas': typeof EmpresasRoute
   '/horarios': typeof HorariosRoute
+  '/maratona-do-rio': typeof MaratonaDoRioRoute
   '/midia-kit': typeof MidiaKitRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/email-campaign': typeof AdminEmailCampaignRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/descadastro': typeof DescadastroRoute
   '/empresas': typeof EmpresasRoute
   '/horarios': typeof HorariosRoute
+  '/maratona-do-rio': typeof MaratonaDoRioRoute
   '/midia-kit': typeof MidiaKitRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/email-campaign': typeof AdminEmailCampaignRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/descadastro': typeof DescadastroRoute
   '/empresas': typeof EmpresasRoute
   '/horarios': typeof HorariosRoute
+  '/maratona-do-rio': typeof MaratonaDoRioRoute
   '/midia-kit': typeof MidiaKitRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/email-campaign': typeof AdminEmailCampaignRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/descadastro'
     | '/empresas'
     | '/horarios'
+    | '/maratona-do-rio'
     | '/midia-kit'
     | '/sitemap.xml'
     | '/admin/email-campaign'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/descadastro'
     | '/empresas'
     | '/horarios'
+    | '/maratona-do-rio'
     | '/midia-kit'
     | '/sitemap.xml'
     | '/admin/email-campaign'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/descadastro'
     | '/empresas'
     | '/horarios'
+    | '/maratona-do-rio'
     | '/midia-kit'
     | '/sitemap.xml'
     | '/admin/email-campaign'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   DescadastroRoute: typeof DescadastroRoute
   EmpresasRoute: typeof EmpresasRoute
   HorariosRoute: typeof HorariosRoute
+  MaratonaDoRioRoute: typeof MaratonaDoRioRoute
   MidiaKitRoute: typeof MidiaKitRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AdminEmailCampaignRoute: typeof AdminEmailCampaignRoute
@@ -220,6 +233,13 @@ declare module '@tanstack/react-router' {
       path: '/horarios'
       fullPath: '/horarios'
       preLoaderRoute: typeof HorariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maratona-do-rio': {
+      id: '/maratona-do-rio'
+      path: '/maratona-do-rio'
+      fullPath: '/maratona-do-rio'
+      preLoaderRoute: typeof MaratonaDoRioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/midia-kit': {
@@ -293,6 +313,7 @@ const rootRouteChildren: RootRouteChildren = {
   DescadastroRoute: DescadastroRoute,
   EmpresasRoute: EmpresasRoute,
   HorariosRoute: HorariosRoute,
+  MaratonaDoRioRoute: MaratonaDoRioRoute,
   MidiaKitRoute: MidiaKitRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AdminEmailCampaignRoute: AdminEmailCampaignRoute,
