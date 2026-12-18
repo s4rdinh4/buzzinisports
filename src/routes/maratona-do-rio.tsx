@@ -14,6 +14,9 @@ import {
 import buzziniLogo from "@/assets/logo_buzzini.svg";
 import heroRio1600 from "@/assets/maratona-rio-hero-1600.webp";
 import heroRio960 from "@/assets/maratona-rio-hero-960.webp";
+import officialRio1 from "@/assets/maratona-rio-oficial-1.webp";
+import officialRio2 from "@/assets/maratona-rio-oficial-2.webp";
+import officialRio3 from "@/assets/maratona-rio-oficial-3.webp";
 import orlaRioPhoto from "@/assets/maratona-rio-orla.webp";
 import { sendGTMEvent } from "@/lib/gtm";
 
@@ -431,6 +434,67 @@ function MaratonaDoRioPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="galeria-rio-title"
+          className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
+        >
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#ff8954] sm:text-xs">
+                Clima de prova
+              </p>
+              <h2
+                id="galeria-rio-title"
+                className="mt-3 max-w-[18ch] font-display text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl"
+              >
+                A energia oficial da Maratona do Rio.
+              </h2>
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
+              Fotos oficiais · maratonadorio.com.br
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                src: officialRio1,
+                alt: "Pelotão de corredores na avenida durante a Maratona do Rio",
+                caption: "Pelotão pelas ruas do Rio",
+              },
+              {
+                src: officialRio2,
+                alt: "Corredor com número de peito 21K durante a Meia Maratona do Rio ao amanhecer",
+                caption: "Ritmo forte no amanhecer carioca",
+              },
+              {
+                src: officialRio3,
+                alt: "Corredores passando pelo pórtico oficial da Maratona do Rio 21K",
+                caption: "Pórtico oficial da prova",
+              },
+            ].map((photo) => (
+              <figure
+                key={photo.caption}
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111213]"
+              >
+                <img
+                  src={photo.src}
+                  width="430"
+                  height="324"
+                  loading="lazy"
+                  decoding="async"
+                  alt={photo.alt}
+                  className="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(9,10,11,0.88)_100%)]" />
+                <figcaption className="absolute bottom-3.5 left-4 right-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/85">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
