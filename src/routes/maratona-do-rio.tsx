@@ -454,7 +454,7 @@ function MaratonaDoRioPage() {
               </h2>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
-              Fotos oficiais · maratonadorio.com.br
+              Registros recentes · Maratona do Rio
             </p>
           </div>
 
@@ -462,18 +462,18 @@ function MaratonaDoRioPage() {
             {[
               {
                 src: officialRio1,
-                alt: "Pelotão de corredores na avenida durante a Maratona do Rio",
-                caption: "Pelotão pelas ruas do Rio",
+                alt: "Multidão de corredores concentrada no pórtico de largada da Maratona do Rio",
+                caption: "Largada oficial no Rio",
               },
               {
                 src: officialRio2,
-                alt: "Corredor com número de peito 21K durante a Meia Maratona do Rio ao amanhecer",
-                caption: "Ritmo forte no amanhecer carioca",
+                alt: "Corredora celebrando com os braços erguidos ao cruzar o pórtico de chegada dos 42K da Maratona do Rio",
+                caption: "Emoção na chegada dos 42K",
               },
               {
                 src: officialRio3,
-                alt: "Corredores passando pelo pórtico oficial da Maratona do Rio 21K",
-                caption: "Pórtico oficial da prova",
+                alt: "Atleta cruzando a faixa de chegada da Maratona do Rio no Aterro do Flamengo",
+                caption: "Linha de chegada no Aterro",
               },
             ].map((photo) => (
               <figure
@@ -482,8 +482,8 @@ function MaratonaDoRioPage() {
               >
                 <img
                   src={photo.src}
-                  width="430"
-                  height="324"
+                  width="800"
+                  height="600"
                   loading="lazy"
                   decoding="async"
                   alt={photo.alt}
